@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AegisGrid Operator Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 30px auto; padding: 0 16px; }
+    button { padding: 8px 12px; margin: 4px; }
+    #status[role="alert"] { color: #b00020; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AegisGrid Operator Dashboard</h1>
+    <button type="button" id="critical">Trigger Critical Alert</button>
+    <button type="button" id="warning">Trigger Warning Alert</button>
+    <p id="status" role="status" aria-atomic="true"></p>
+    <section id="alerts" aria-label="Active incidents"></section>
+  </main>
+  <script src="AlertStateModel.js"></script>
+  <script src="IncidentWidget.js"></script>
+  <script>
+    const model = new AlertStateModel();
+    new IncidentWidget(model, document.getElementById("alerts"), document.getElementById("status"));
+    let count = 0;
+    for (const severity of ["critical", "warning"]) {
+      document.getElementById(severity).addEventListener("click",
+        () => model.triggerAlert(`INC-${++count}`, severity, `Sensor reported a ${severity} reading`));
+    }
+  </script>
+</body>
+</html>
